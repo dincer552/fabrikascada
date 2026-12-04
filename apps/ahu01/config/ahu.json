@@ -1,0 +1,123 @@
+{
+  "_aciklama": [
+    "Ekranda gorunen isimler, birimler, gruplar, set sinirlari ve santral bilgileri.",
+    "points.<anahtar>: registers.json'daki ayni anahtarli noktanin ekran tanimi. decimals: en fazla ondalik (register scale'i daha kabaysa otomatik azalir).",
+    "controls: PLC'ye yazilabilen noktalar ve sinirlari. settings.json -> control: false ise hicbiri yazilmaz.",
+    "dampers: 3D'deki damper kanatlari geri bildirimlerden cizilir: IR27 taze hava, IR26 egzoz; karisim = 100 - taze hava (derived). Geri bildirim yoksa IR20 cikisi kullanilir.",
+    "mixDamper.meaning: \"recirc\" = IR20 (MixDmpInv) % karisim (donus) damperi acikligi; \"fresh\" = IR20 % taze hava damperi acikligi.",
+    "alarm + warn: bakim uyarisi (filtre kirli). Santrali ALARM durumuna almaz, sari gosterilir.",
+    "Dosya kaydedildiginde arayuz kendini yeniler."
+  ],
+  "title": "AHU-01 Kafeterya",
+  "unit": {
+    "ref": "AHU_1 Kafeterya",
+    "make": "Systemair",
+    "model": "FL NG 30x30",
+    "type": "Dönüş fanlı, karışım damperli (ısı geri kazanımsız)",
+    "nominalFlow": 5200,
+    "designFreshFlow": 3800,
+    "designReturnFlow": 1400,
+    "dimensions": "4171 × 1018 × 2126 mm",
+    "saf": { "model": "Ziehl-Abegg GR35C-ZID.DC.1R (EC plug)", "ratedKw": 2.5, "designRpm": 2971, "maxRpm": 3000, "espPa": 450, "designKw": 2.31 },
+    "eaf": { "model": "Ziehl-Abegg GR40C-ZID.DC.1R (EC plug)", "ratedKw": 1.95, "designRpm": 1950, "maxRpm": 2300, "espPa": 400, "designKw": 1.13 },
+    "heatingCoil": "43.4 kW · su 70/50 °C · 2 sıra",
+    "coolingCoil": "58.2 kW · su 7/13 °C · 8 sıra · damla tutuculu",
+    "filters": "G4 panel (karışım bölümü) · F7 torba"
+  },
+  "mixDamper": { "point": "mixDamper", "meaning": "recirc" },
+  "derived": {
+    "_aciklama": "PLC'den okunmayan, hesaplanan degerler. Karisim damperi taze hava damperine ters bagli: taze %70 ise karisim %30.",
+    "mixFb": { "inverseOf": "oaFb" }
+  },
+  "motorTempWarn": 80,
+  "groups": [
+    { "id": "temp", "name": "Sıcaklıklar" },
+    { "id": "flow", "name": "Hava debisi" },
+    { "id": "saf", "name": "Üfleme fanı" },
+    { "id": "eaf", "name": "Dönüş fanı" },
+    { "id": "valve", "name": "Vanalar ve damper" },
+    { "id": "iaq", "name": "Hava kalitesi" },
+    { "id": "state", "name": "Durum" },
+    { "id": "alarm", "name": "Alarmlar" }
+  ],
+  "points": {
+    "oaTemp":       { "label": "Dış hava", "unit": "°C", "decimals": 1, "group": "temp", "part": "oa" },
+    "saTemp":       { "label": "Üfleme", "unit": "°C", "decimals": 1, "group": "temp", "part": "sa" },
+    "raTemp":       { "label": "Dönüş", "unit": "°C", "decimals": 1, "group": "temp", "part": "ra" },
+    "tempCtrlSet":  { "label": "Aktif set (kontrol)", "unit": "°C", "decimals": 1, "group": "temp" },
+    "tempSet":      { "label": "Set değeri (BMS)", "unit": "°C", "decimals": 1, "group": "temp" },
+    "controlSel":   { "label": "Kontrol modu", "kind": "enum", "options": { "0": "Üfleme", "1": "Kaskat" }, "group": "temp" },
+
+    "safFlow":      { "label": "Üfleme debisi", "unit": "m³/h", "decimals": 0, "group": "flow", "part": "saf" },
+    "safFlowSet":   { "label": "Üfleme hedef debi", "unit": "m³/h", "decimals": 0, "group": "flow", "part": "saf" },
+    "eafFlow":      { "label": "Dönüş debisi", "unit": "m³/h", "decimals": 0, "group": "flow", "part": "eaf" },
+    "eafFlowSet":   { "label": "Dönüş hedef debi", "unit": "m³/h", "decimals": 0, "group": "flow", "part": "eaf" },
+    "safMinFlow":   { "label": "Üfleme min. debi", "unit": "m³/h", "decimals": 0, "group": "flow" },
+    "safMaxFlow":   { "label": "Üfleme maks. debi", "unit": "m³/h", "decimals": 0, "group": "flow" },
+    "eafMinFlow":   { "label": "Dönüş min. debi", "unit": "m³/h", "decimals": 0, "group": "flow" },
+    "eafMaxFlow":   { "label": "Dönüş maks. debi", "unit": "m³/h", "decimals": 0, "group": "flow" },
+
+    "safStart":     { "label": "Start çıkışı", "kind": "bit", "on": "Çalışıyor", "off": "Duruyor", "group": "saf", "part": "saf" },
+    "safPct":       { "label": "Hız", "unit": "%", "decimals": 1, "group": "saf", "part": "saf" },
+    "safRpm":       { "label": "Devir", "unit": "rpm", "decimals": 0, "group": "saf", "part": "saf" },
+    "safPower":     { "label": "Güç", "unit": "W", "decimals": 0, "group": "saf", "part": "saf" },
+    "safPressure":  { "label": "Fan basıncı", "unit": "Pa", "decimals": 1, "group": "saf", "part": "saf" },
+    "safMotorTemp": { "label": "Motor sıcaklığı", "unit": "°C", "decimals": 0, "group": "saf", "part": "saf" },
+    "safHours":     { "label": "Çalışma saati", "unit": "sa", "decimals": 0, "group": "saf", "part": "saf" },
+
+    "eafStart":     { "label": "Start çıkışı", "kind": "bit", "on": "Çalışıyor", "off": "Duruyor", "group": "eaf", "part": "eaf" },
+    "eafPct":       { "label": "Hız", "unit": "%", "decimals": 1, "group": "eaf", "part": "eaf" },
+    "eafRpm":       { "label": "Devir", "unit": "rpm", "decimals": 0, "group": "eaf", "part": "eaf" },
+    "eafPower":     { "label": "Güç", "unit": "W", "decimals": 0, "group": "eaf", "part": "eaf" },
+    "eafPressure":  { "label": "Fan basıncı", "unit": "Pa", "decimals": 1, "group": "eaf", "part": "eaf" },
+    "eafMotorTemp": { "label": "Motor sıcaklığı", "unit": "°C", "decimals": 0, "group": "eaf", "part": "eaf" },
+    "eafHours":     { "label": "Çalışma saati", "unit": "sa", "decimals": 0, "group": "eaf", "part": "eaf" },
+
+    "heatValve":    { "label": "Isıtma vanası", "unit": "%", "decimals": 0, "group": "valve", "part": "heat" },
+    "coolValve":    { "label": "Soğutma vanası", "unit": "%", "decimals": 0, "group": "valve", "part": "cool" },
+    "mixFb":        { "label": "Karışım damperi konumu", "unit": "%", "decimals": 1, "group": "valve", "part": "damper" },
+    "oaFb":         { "label": "Taze hava damperi konumu", "unit": "%", "decimals": 1, "group": "valve", "part": "oaDamper" },
+    "exFb":         { "label": "Egzoz damperi konumu", "unit": "%", "decimals": 1, "group": "valve", "part": "exDamper" },
+    "mixDamper":    { "label": "Karışım damperi çıkışı", "unit": "%", "decimals": 1, "group": "valve", "part": "damper" },
+    "mixMode":      { "label": "Damper modu", "kind": "enum", "options": { "0": "Kapalı", "1": "Manuel", "2": "Otomatik" }, "group": "valve", "part": "damper" },
+    "mixManSet":    { "label": "Damper manuel seti", "unit": "%", "decimals": 1, "group": "valve", "part": "damper" },
+    "exchanger":    { "label": "Exchanger sinyali", "unit": "%", "decimals": 0, "group": "valve" },
+
+    "co2":          { "label": "Dönüş CO₂", "unit": "ppm", "decimals": 0, "group": "iaq", "part": "ra" },
+    "co2Set":       { "label": "CO₂ seti", "unit": "ppm", "decimals": 0, "group": "iaq" },
+
+    "run":          { "label": "Santral", "kind": "bit", "on": "Çalışıyor", "off": "Duruyor", "group": "state" },
+    "start":        { "label": "BMS start komutu", "kind": "bit", "on": "Start", "off": "Stop", "group": "state" },
+    "timeChannel":  { "label": "Zaman kanalı", "kind": "bit", "on": "Açık", "off": "Kapalı", "group": "state" },
+    "heatDemand":   { "label": "Isıtma talebi", "kind": "bit", "on": "Var", "off": "Yok", "group": "state", "part": "heat" },
+    "coolDemand":   { "label": "Soğutma talebi", "kind": "bit", "on": "Var", "off": "Yok", "group": "state", "part": "cool" },
+
+    "sumAlarm":     { "label": "Genel alarm", "kind": "bit", "alarm": true, "group": "alarm" },
+    "aSumAlarm":    { "label": "A sınıfı alarm", "kind": "bit", "alarm": true, "group": "alarm" },
+    "frostProt":    { "label": "Donma alarmı", "kind": "bit", "alarm": true, "group": "alarm", "part": "heat" },
+    "fil1Alarm":    { "label": "G4 filtre alarmı (filtre 1)", "short": "G4 filtre", "kind": "bit", "alarm": true, "warn": true, "on": "KİRLİ", "off": "Temiz", "group": "alarm", "part": "g4" },
+    "fil2Alarm":    { "label": "F7 filtre alarmı (filtre 2)", "short": "F7 filtre", "kind": "bit", "alarm": true, "warn": true, "on": "KİRLİ", "off": "Temiz", "group": "alarm", "part": "f7" },
+    "emrAlarm":     { "label": "Acil durum alarmı", "kind": "bit", "alarm": true, "group": "alarm" },
+    "phaseAlarm":   { "label": "Faz alarmı", "kind": "bit", "alarm": true, "group": "alarm" },
+    "fireAlarm":    { "label": "Yangın alarmı", "kind": "bit", "alarm": true, "group": "alarm" },
+    "extSwAlarm":   { "label": "Harici alarm", "kind": "bit", "alarm": true, "group": "alarm" }
+  },
+  "controls": {
+    "start":      { "type": "switch", "label": "Santral start / stop" },
+    "reset":      { "type": "pulse", "label": "Alarm reset" },
+    "tempSet":    { "type": "number", "label": "Sıcaklık seti", "unit": "°C", "min": 10, "max": 30, "step": 0.5, "decimals": 1 },
+    "controlSel": { "type": "select", "label": "Sıcaklık kontrol modu", "options": [{ "value": 0, "text": "Üfleme" }, { "value": 1, "text": "Kaskat" }] },
+    "mixMode":    { "type": "select", "label": "Karışım damperi modu", "options": [{ "value": 0, "text": "Kapalı" }, { "value": 1, "text": "Manuel" }, { "value": 2, "text": "Otomatik" }] },
+    "mixManSet":  { "type": "number", "label": "Damper manuel seti", "unit": "%", "min": 0, "max": 100, "step": 5, "decimals": 1 },
+    "co2Set":     { "type": "number", "label": "CO₂ seti", "unit": "ppm", "min": 400, "max": 2000, "step": 50, "decimals": 0 },
+    "safMinFlow": { "type": "number", "label": "Üfleme min. debi", "unit": "m³/h", "min": 0, "max": 6500, "step": 100, "decimals": 0, "maxOf": "safMaxFlow" },
+    "safMaxFlow": { "type": "number", "label": "Üfleme maks. debi", "unit": "m³/h", "min": 0, "max": 6500, "step": 100, "decimals": 0, "minOf": "safMinFlow" },
+    "eafMinFlow": { "type": "number", "label": "Dönüş min. debi", "unit": "m³/h", "min": 0, "max": 6500, "step": 100, "decimals": 0, "maxOf": "eafMaxFlow" },
+    "eafMaxFlow": { "type": "number", "label": "Dönüş maks. debi", "unit": "m³/h", "min": 0, "max": 6500, "step": 100, "decimals": 0, "minOf": "eafMinFlow" }
+  },
+  "events": {
+    "run":      { "on": ["ok", "Santral çalışmaya başladı"], "off": ["info", "Santral durdu"] },
+    "safStart": { "on": ["info", "Üfleme fanı devreye girdi"], "off": ["info", "Üfleme fanı durdu"] },
+    "eafStart": { "on": ["info", "Dönüş fanı devreye girdi"], "off": ["info", "Dönüş fanı durdu"] }
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AHU-02 Erkek Soyunma Odası · Geçmiş</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="hist-page">
+  <header class="top hist-top">
+    <div class="brand">
+      <span class="brand-mark ahu"></span>
+      <span class="brand-name" id="brand-name">AHU-02 Erkek Soyunma Odası</span>
+    </div>
+    <a class="back" href="./">← Santral</a>
+    <div class="hist-tools">
+      <span class="hist-info" id="hist-info"></span>
+      <div class="seg hist-range">
+        <button data-h="6">6 sa</button>
+        <button data-h="24" class="active">24 sa</button>
+        <button data-h="72">72 sa</button>
+      </div>
+      <button class="hist-csv" id="hist-csv" title="Excel için CSV indir">CSV</button>
+      <div class="clock" id="clock"></div>
+    </div>
+  </header>
+
+  <main class="hist-main">
+    <div class="hist-msg" id="hist-msg" hidden></div>
+    <div class="hist-grid" id="hist-grid"></div>
+  </main>
+
+  <div class="hist-tip" id="hist-tip" hidden></div>
+  <div class="toasts" id="toasts"></div>
+  <script src="gecmis.js"></script>
+</body>
+</html>

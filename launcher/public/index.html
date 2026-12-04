@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fabrika SCADA - Merkezi</title>
+<link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="bar">
+    <div class="brand">Fabrika SCADA</div>
+    <div class="meta" id="meta">Yukleniyor...</div>
+  </header>
+
+  <main class="wrap">
+    <h1>Merkezi Giris</h1>
+    <p class="sub">Asagidan goruntulemek istediginiz SCADA uzerine tiklayin. Tum uygulamalar tek bir executable ile calistirilir.</p>
+
+    <div class="cards" id="cards">
+      <!-- kartlar JS ile doldurulur -->
+    </div>
+
+    <div class="update-box">
+      <div class="update-head">
+        <strong>Guncelleme</strong>
+        <span class="badge" id="ver-badge">-</span>
+      </div>
+      <button id="btn-guncelle" class="btn btn-primary">GUNCELLE</button>
+      <p id="update-msg" class="hint"></p>
+    </div>
+  </main>
+
+  <footer class="bar">
+    <span id="status">Hazir</span>
+  </footer>
+</div>
+
+<script src="/public/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+{
+  "_aciklama": [
+    "PLC register haritasi. null olan noktalar okunmaz, arayuzde \"—\" gorunur.",
+    "Bit noktasi  : { \"type\": \"coil\" | \"discrete\", \"address\": 12 }  veya  { \"type\": \"holding\" | \"input\", \"address\": 100, \"bit\": 3 }",
+    "Analog nokta : { \"type\": \"holding\" | \"input\", \"address\": 200, \"dataType\": \"int16\" | \"uint16\" | \"float32\", \"scale\": 0.1 }",
+    "Opsiyonel    : \"invert\": true (bit tersle), \"wordOrder\": \"little\" (float32 icin dusuk word once)",
+    "Adresler 0 tabanlidir (40001 -> 0). PLC listesi 1 tabanliysa settings.json icinde addressOffset: -1 yapin.",
+    "running/fault/auto okunur; command (ac/kapat) ve modeCommand (1=oto, 2=manuel, 0=kapali) yazilir; setpoint hem okunur hem yazilir.",
+    "general.enable: genel radyant ac/kapat biti (1=acik). Hem okunur hem yazilir; coil veya holding olmali.",
+    "general.alarmReset: Alarm Reset butonu bu noktaya 1 yazar, pulseMs (varsayilan 1000 ms) sonra 0 yazar. PLC biti kendisi sifirliyorsa \"pulseMs\": 0 yapin. null ise buton pasif kalir.",
+    "Dosya kaydedildiginde sunucu yeniden baslatmaya gerek kalmadan yeni haritayi yukler.",
+    "NOT: Adresler 0 tabanlidir (SAPRO HOLD REGISTER numarasi - 1). settings.json -> addressOffset: 0 olmali.",
+    "NOT: Radyant N = radyantnewN. running=Status(H68+N), fault=RadyantStError(H90+N), auto/modeCommand=RadMod1(H24+N), command=RadMan(H46+N). JSON adresi = H-1.",
+    "NOT: Zone N temperature = Room Temp (H8-H12), setpoint = radyannewgrupN.SetTemp (H14,16,18,20,22). JSON adresi = H-1."
+  ],
+  "general": {
+    "enable": { "type": "holding", "address": 112, "bit": 0 },
+    "alarmReset": { "type": "holding", "address": 114, "bit": 0 }
+  },
+  "radiants": {
+    "1": {
+      "running": { "type": "holding", "address": 68, "bit": 0 },
+      "fault": { "type": "holding", "address": 90, "bit": 0 },
+      "auto": { "type": "holding", "address": 24, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 46, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 24, "dataType": "uint16" }
+    },
+    "2": {
+      "running": { "type": "holding", "address": 69, "bit": 0 },
+      "fault": { "type": "holding", "address": 91, "bit": 0 },
+      "auto": { "type": "holding", "address": 25, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 47, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 25, "dataType": "uint16" }
+    },
+    "4": {
+      "running": { "type": "holding", "address": 71, "bit": 0 },
+      "fault": { "type": "holding", "address": 93, "bit": 0 },
+      "auto": { "type": "holding", "address": 27, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 49, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 27, "dataType": "uint16" }
+    },
+    "5": {
+      "running": { "type": "holding", "address": 72, "bit": 0 },
+      "fault": { "type": "holding", "address": 94, "bit": 0 },
+      "auto": { "type": "holding", "address": 28, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 50, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 28, "dataType": "uint16" }
+    },
+    "7": {
+      "running": { "type": "holding", "address": 74, "bit": 0 },
+      "fault": { "type": "holding", "address": 96, "bit": 0 },
+      "auto": { "type": "holding", "address": 30, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 52, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 30, "dataType": "uint16" }
+    },
+    "8": {
+      "running": { "type": "holding", "address": 75, "bit": 0 },
+      "fault": { "type": "holding", "address": 97, "bit": 0 },
+      "auto": { "type": "holding", "address": 31, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 53, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 31, "dataType": "uint16" }
+    },
+    "9": {
+      "running": { "type": "holding", "address": 76, "bit": 0 },
+      "fault": { "type": "holding", "address": 98, "bit": 0 },
+      "auto": { "type": "holding", "address": 32, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 54, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 32, "dataType": "uint16" }
+    },
+    "11": {
+      "running": { "type": "holding", "address": 78, "bit": 0 },
+      "fault": { "type": "holding", "address": 100, "bit": 0 },
+      "auto": { "type": "holding", "address": 34, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 56, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 34, "dataType": "uint16" }
+    },
+    "12": {
+      "running": { "type": "holding", "address": 79, "bit": 0 },
+      "fault": { "type": "holding", "address": 101, "bit": 0 },
+      "auto": { "type": "holding", "address": 35, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 57, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 35, "dataType": "uint16" }
+    },
+    "13": {
+      "running": { "type": "holding", "address": 80, "bit": 0 },
+      "fault": { "type": "holding", "address": 102, "bit": 0 },
+      "auto": { "type": "holding", "address": 36, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 58, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 36, "dataType": "uint16" }
+    },
+    "14": {
+      "running": { "type": "holding", "address": 81, "bit": 0 },
+      "fault": { "type": "holding", "address": 103, "bit": 0 },
+      "auto": { "type": "holding", "address": 37, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 59, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 37, "dataType": "uint16" }
+    },
+    "15": {
+      "running": { "type": "holding", "address": 82, "bit": 0 },
+      "fault": { "type": "holding", "address": 104, "bit": 0 },
+      "auto": { "type": "holding", "address": 38, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 60, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 38, "dataType": "uint16" }
+    },
+    "16": {
+      "running": { "type": "holding", "address": 83, "bit": 0 },
+      "fault": { "type": "holding", "address": 105, "bit": 0 },
+      "auto": { "type": "holding", "address": 39, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 61, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 39, "dataType": "uint16" }
+    },
+    "18": {
+      "running": { "type": "holding", "address": 85, "bit": 0 },
+      "fault": { "type": "holding", "address": 107, "bit": 0 },
+      "auto": { "type": "holding", "address": 41, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 63, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 41, "dataType": "uint16" }
+    },
+    "19": {
+      "running": { "type": "holding", "address": 86, "bit": 0 },
+      "fault": { "type": "holding", "address": 108, "bit": 0 },
+      "auto": { "type": "holding", "address": 42, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 64, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 42, "dataType": "uint16" }
+    },
+    "20": {
+      "running": { "type": "holding", "address": 87, "bit": 0 },
+      "fault": { "type": "holding", "address": 109, "bit": 0 },
+      "auto": { "type": "holding", "address": 43, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 65, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 43, "dataType": "uint16" }
+    },
+    "21": {
+      "running": { "type": "holding", "address": 88, "bit": 0 },
+      "fault": { "type": "holding", "address": 110, "bit": 0 },
+      "auto": { "type": "holding", "address": 44, "dataType": "uint16" },
+      "command": { "type": "holding", "address": 66, "bit": 0 },
+      "modeCommand": { "type": "holding", "address": 44, "dataType": "uint16" }
+    }
+  },
+  "zones": {
+    "1": {
+      "temperature": { "type": "holding", "address": 7, "dataType": "int16", "scale": 0.01 },
+      "setpoint": { "type": "holding", "address": 13, "dataType": "int16", "scale": 0.01 }
+    },
+    "2": {
+      "temperature": { "type": "holding", "address": 11, "dataType": "int16", "scale": 0.01 },
+      "setpoint": { "type": "holding", "address": 21, "dataType": "int16", "scale": 0.01 }
+    },
+    "4": {
+      "temperature": { "type": "holding", "address": 9, "dataType": "int16", "scale": 0.01 },
+      "setpoint": { "type": "holding", "address": 17, "dataType": "int16", "scale": 0.01 }
+    },
+    "5": {
+      "temperature": { "type": "holding", "address": 10, "dataType": "int16", "scale": 0.01 },
+      "setpoint": { "type": "holding", "address": 19, "dataType": "int16", "scale": 0.01 }
+    },
+    "3": {
+      "temperature": { "type": "holding", "address": 8, "dataType": "int16", "scale": 0.01 },
+      "setpoint": { "type": "holding", "address": 15, "dataType": "int16", "scale": 0.01 }
+    }
+  }
+}

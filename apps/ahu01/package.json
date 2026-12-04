@@ -1,0 +1,18 @@
+{
+  "name": "ahu-bms",
+  "version": "1.0.0",
+  "description": "AHU-01 Kafeterya klima santrali izleme ve kontrol (Modbus TCP)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "sim": "node tools/sim-plc.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "modbus-serial": "^8.0.25",
+    "ws": "^8.22.2"
+  },
+  "private": true
+}

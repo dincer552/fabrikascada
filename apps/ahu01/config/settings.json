@@ -1,0 +1,15 @@
+{
+  "web": {
+    "host": "127.0.0.1",
+    "port": 8081
+  },
+  "control": true,
+  "plc": {
+    "host": "10.90.38.104",
+    "port": 502,
+    "unitId": 5,
+    "pollIntervalMs": 1000,
+    "timeoutMs": 2000,
+    "addressOffset": 0
+  }
+}

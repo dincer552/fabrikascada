@@ -1,0 +1,9 @@
+{
+  "name": "fabrikascada-launcher",
+  "version": "1.0.0",
+  "description": "Fabrika SCADA tek-giris baslatici (tek exe: runtime\\node.exe launcher\\server.js)",
+  "main": "server.js",
+  "bin": {
+    "fabrikascada": "server.js"
+  }
+}

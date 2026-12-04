@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>AHU-01 Kafeterya</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark ahu"></span>
+      <span class="brand-name" id="brand-name">AHU-01 Kafeterya</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-val" id="st-state">—</span><span class="stat-lbl">Durum</span></div>
+      <div class="stat"><span class="stat-val" id="st-sa">—</span><span class="stat-lbl">Üfleme</span></div>
+      <div class="stat"><span class="stat-val" id="st-flow">—</span><span class="stat-lbl">Üfleme debisi</span></div>
+      <div class="stat"><span class="stat-val" id="st-co2">—</span><span class="stat-lbl">Dönüş CO₂</span></div>
+    </div>
+    <div class="top-right">
+      <button class="reset-btn" id="reset-btn" disabled>Alarm Reset</button>
+      <a class="hist-btn" href="gecmis.html">Geçmiş</a>
+      <div class="conn" id="conn" data-state="wait">
+        <span class="conn-dot"></span>
+        <span class="conn-txt" id="conn-txt">Bağlanıyor…</span>
+      </div>
+      <div class="clock" id="clock"></div>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <main class="main">
+    <section class="view-wrap">
+      <div class="view" id="view">
+        <div class="view-msg" id="view-msg" hidden></div>
+
+        <div class="master" id="master" data-state="na">
+          <div>
+            <div class="master-st" id="master-st">—</div>
+            <div class="master-desc" id="master-desc">Santral start / stop</div>
+          </div>
+          <button class="switch big" id="master-sw" title="Santral start / stop"></button>
+        </div>
+
+        <div class="legend3d" id="legend3d">
+          <span class="lg"><i style="background:var(--air-oa)"></i>Taze hava</span>
+          <span class="lg"><i style="background:var(--air-ra)"></i>Dönüş havası</span>
+          <span class="lg"><i style="background:var(--air-ex)"></i>Egzoz havası</span>
+          <span class="lg"><i style="background:var(--air-sa)"></i>Üfleme havası</span>
+        </div>
+
+        <div class="view-ctl">
+          <div class="seg" id="cam-seg">
+            <button data-cam="iso" class="active" title="Perspektif görünüm">3D</button>
+            <button data-cam="front" title="Önden">Ön</button>
+            <button data-cam="top" title="Üstten">Üst</button>
+            <button data-cam="back" title="Arkadan">Arka</button>
+          </div>
+          <div class="seg">
+            <button id="tg-labels" class="active" title="Değer etiketlerini göster / gizle">Etiketler</button>
+            <button id="tg-casing" title="Kabin panelleri: şeffaf / kapalı / gizli">Kabin: şeffaf</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <nav class="tabs">
+        <button class="tab active" data-tab="values">Değerler</button>
+        <button class="tab" data-tab="control">Kontrol</button>
+        <button class="tab" data-tab="events">Olaylar <span class="badge" id="ev-badge" hidden></span></button>
+      </nav>
+      <div class="pane" id="pane-values"></div>
+      <div class="pane" id="pane-control" hidden></div>
+      <div class="pane" id="pane-events" hidden></div>
+    </aside>
+  </main>
+
+  <div class="toasts" id="toasts"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

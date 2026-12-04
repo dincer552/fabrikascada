@@ -1,0 +1,28 @@
+* { box-sizing: border-box; }
+body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: #f4f6f8; color: #1f2937; }
+.shell { max-width: 720px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+.bar { background: #111827; color: #fff; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+.brand { font-weight: 700; font-size: 18px; letter-spacing: 0.5px; }
+.meta { color: #9ca3af; }
+main { padding: 24px 18px; flex: 1; }
+h1 { font-size: 22px; margin: 0 0 6px 0; }
+.sub { color: #6b7280; margin: 0 0 22px 0; font-size: 14px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin-bottom: 26px; }
+.card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px 16px; display: flex; flex-direction: column; align-items: flex-start; text-decoration: none; color: inherit; transition: transform .12s, box-shadow .12s; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,.08); border-color: #2563eb; }
+.card .name { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+.card .port { font-size: 12px; color: #6b7280; margin-bottom: 12px; }
+.card .alive { font-size: 12px; font-weight: 700; }
+.alive.ok { color: #15803d; }
+.alive.down { color: #b91c1c; }
+.btn { border: none; border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 700; cursor: pointer; transition: background .15s; }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: #2563eb; color: #fff; width: 100%; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-primary:disabled { opacity: .6; cursor: not-allowed; background: #93c5fd; }
+.update-box { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 16px 18px; margin-top: 10px; }
+.update-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 14px; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #e5e7eb; color: #374151; font-weight: 700; }
+.hint { margin: 10px 0 0 0; font-size: 13px; color: #6b7280; min-height: 1.2em; }
+footer.bar { font-size: 12px; color: #9ca3af; padding: 10px 18px; }
+footer.bar #status { color: #15803d; font-weight: 700; }

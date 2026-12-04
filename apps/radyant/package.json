@@ -1,0 +1,17 @@
+{
+  "name": "radyant-bms",
+  "version": "1.0.0",
+  "description": "Fabrika radyant isitici izleme ve kontrol (Modbus TCP)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0",
+    "modbus-serial": "^8.0.25",
+    "ws": "^8.22.2"
+  },
+  "private": true
+}

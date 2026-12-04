@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Üretim Radyant Isıtıcılar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <span class="brand-name">Üretim Radyant Isıtıcılar</span>
+    </div>
+    <div class="stats">
+      <div class="stat"><span class="stat-val" id="st-run">—</span><span class="stat-lbl">Çalışan</span></div>
+      <div class="stat"><span class="stat-val" id="st-fault">—</span><span class="stat-lbl">Arıza</span></div>
+      <div class="stat"><span class="stat-val" id="st-avg">—</span><span class="stat-lbl">Ort. sıcaklık</span></div>
+    </div>
+    <div class="top-right">
+      <button class="reset-btn" id="reset-btn" disabled>Alarm Reset</button>
+      <button class="hist-btn" id="hist-btn">Geçmiş</button>
+      <div class="conn" id="conn" data-state="wait">
+        <span class="conn-dot"></span>
+        <span class="conn-txt" id="conn-txt">Bağlanıyor…</span>
+      </div>
+      <div class="clock" id="clock"></div>
+    </div>
+  </header>
+
+  <div class="banner" id="banner" hidden></div>
+
+  <main class="main">
+    <section class="map-wrap">
+      <div class="map" id="map">
+        <div class="zoom" id="zoom">
+          <img id="map-img" alt="Fabrika yerleşimi" draggable="false">
+          <svg id="overlay" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div class="master" id="master" data-state="na">
+          <div>
+            <div class="master-st" id="master-st">—</div>
+            <div class="master-desc">Tüm radyantları aç / kapat</div>
+          </div>
+          <button class="switch big" id="master-sw" title="Tüm radyantları aç / kapat"></button>
+        </div>
+        <div class="zoom-ctl">
+          <button id="z-in" title="Yakınlaştır">+</button>
+          <button id="z-out" title="Uzaklaştır">−</button>
+          <button id="z-reset" title="Sıfırla">⟲</button>
+        </div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <nav class="tabs">
+        <button class="tab active" data-tab="zones">Bölgeler</button>
+        <button class="tab" data-tab="events">Olaylar <span class="badge" id="ev-badge" hidden></span></button>
+      </nav>
+      <div class="pane" id="pane-zones"></div>
+      <div class="pane" id="pane-events" hidden></div>
+    </aside>
+  </main>
+
+  <dialog id="dlg">
+    <div class="dlg-head">
+      <span class="dlg-num" id="dlg-num"></span>
+      <div>
+        <div class="dlg-title" id="dlg-title"></div>
+        <div class="dlg-sub" id="dlg-sub"></div>
+      </div>
+      <button class="dlg-x" id="dlg-x" aria-label="Kapat">✕</button>
+    </div>
+    <div class="dlg-grid">
+      <div class="cell"><span class="cell-lbl">Durum</span><span class="cell-val" id="d-run"></span></div>
+      <div class="cell"><span class="cell-lbl">Arıza</span><span class="cell-val" id="d-fault"></span></div>
+      <div class="cell"><span class="cell-lbl">Mod</span><span class="cell-val" id="d-mode"></span></div>
+      <div class="cell"><span class="cell-lbl">Bölge sıcaklığı</span><span class="cell-val" id="d-temp"></span></div>
+    </div>
+    <div class="dlg-actions">
+      <div class="seg">
+        <button id="b-on">Çalıştır</button>
+        <button id="b-off">Durdur</button>
+      </div>
+      <div class="seg">
+        <button id="b-auto">Otomatik</button>
+        <button id="b-man">Manuel</button>
+        <button id="b-moff">Kapalı</button>
+      </div>
+    </div>
+    <div class="dlg-note" id="dlg-note" hidden></div>
+  </dialog>
+
+  <dialog id="hist" class="hist">
+    <div class="hist-head">
+      <div class="dlg-title">Geçmiş kayıtlar</div>
+      <nav class="hist-tabs">
+        <button class="tab active" data-htab="temp">Sıcaklık</button>
+        <button class="tab" data-htab="rad">Radyant durumu</button>
+      </nav>
+      <div class="hist-tools">
+        <label class="hist-chk" id="hist-setbox"><input type="checkbox" id="hist-showset" checked> Set değerleri</label>
+        <div class="seg hist-range">
+          <button data-h="6">6 sa</button>
+          <button data-h="24">24 sa</button>
+          <button data-h="72" class="active">72 sa</button>
+        </div>
+        <button class="hist-csv" id="hist-csv" title="Excel için CSV indir">CSV</button>
+        <button class="dlg-x" id="hist-x" aria-label="Kapat">✕</button>
+      </div>
+    </div>
+    <div class="hist-body">
+      <div class="hist-pane" id="hist-temp">
+        <div class="hist-legend" id="hist-legend"></div>
+        <div class="hist-chart" id="hist-tchart"></div>
+      </div>
+      <div class="hist-pane" id="hist-rad" hidden>
+        <div class="hist-legend">
+          <span class="lg"><i style="background:var(--on)"></i>Çalışıyor</span>
+          <span class="lg"><i style="background:#3a4558"></i>Duruyor</span>
+          <span class="lg"><i style="background:var(--fault)"></i>Arıza</span>
+          <span class="lg"><i class="thin" style="background:#f0b840"></i>Manuel mod</span>
+          <span class="lg"><i class="thin" style="background:#8591a6"></i>Kapalı mod</span>
+          <span class="lg muted">Boş alan: kayıt yok (PLC bağlantısı yok / sunucu kapalı)</span>
+        </div>
+        <div class="hist-chart scroll" id="hist-rchart"></div>
+      </div>
+      <div class="hist-msg" id="hist-msg" hidden></div>
+    </div>
+    <div class="hist-tip" id="hist-tip" hidden></div>
+  </dialog>
+
+  <div class="toasts" id="toasts"></div>
+  <script src="app.js"></script>
+</body>
+</html>
