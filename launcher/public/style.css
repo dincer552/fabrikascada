@@ -1,7 +1,11 @@
 * { box-sizing: border-box; }
 body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: #f4f6f8; color: #1f2937; }
 .shell { max-width: 720px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
-.bar { background: #111827; color: #fff; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+.bar { background: #111827; color: #fff; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; gap: 16px; flex-wrap: wrap; }
+.bar .footer-right { display: flex; align-items: center; gap: 10px; }
+.bar .footer-right .badge { background: #374151; color: #fff; }
+.bar .footer-right .btn-primary { width: auto; padding: 6px 14px; font-size: 13px; white-space: nowrap; }
+.bar .footer-right .hint { margin: 0; font-size: 11px; color: #9ca3af; min-width: 150px; text-align: left; }
 .brand { font-weight: 700; font-size: 18px; letter-spacing: 0.5px; }
 .meta { color: #9ca3af; }
 main { padding: 24px 18px; flex: 1; }
